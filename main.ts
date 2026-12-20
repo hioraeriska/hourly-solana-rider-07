@@ -21,17 +21,17 @@ const UNIVERSE = ['FARTCOIN', 'POPCAT', 'RAY', 'SOL', 'WIF'] as const;
 // --- entry parameters ---------------------------------------------------------
 const DIP8_MAX = -0.033; // 8-bar return at or below -3.30%
 const DIP24_MAX = -0.0499; // or 24-bar return at or below -4.99%
-const CONFIRM_MIN = -0.0084; // last bar must not fall more than -0.84%
+const CONFIRM_MIN = -0.004; // last bar must not fall more than -0.40%
 const SIZE_FRAC = 0.25; // one dip clip = 25% of equity (the weight cap)
 const MAX_SLOTS = 7; // concurrent lots the book may carry
 const MAX_BUYS_PER_SYMBOL = 4; // lifetime dip clips per symbol
 
 // --- exit parameters ----------------------------------------------------------
 const TAKE_PROFIT = 0.0334;
-const STOP_LOSS = -0.0279;
+const STOP_LOSS = -0.04; // wider than one noisy hourly bar
 const TRAIL_ARM = 0.0277; // trailing only after +2.77% peak
 const TRAIL_GIVEBACK = 0.0114; // exit if peak-to-now giveback >= 1.14%
-const HOLD_BARS = 36; // time stop for dip lots
+const HOLD_BARS = 24; // one day to work, then recycle the slot
 const COOLDOWN_BARS = 8; // no re-entry for 8 bars after an exit
 
 // --- risk / filler parameters ---------------------------------------------------
